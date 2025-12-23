@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>REGISTRATION FORM</title>
+        <style>
+            body {
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serift;
+            }
+            h2{
+                text-align: center;
+            }
+            table{
+                margin:auto
+            }
+            td{
+                padding: 6px;
+            }
+            input[type="text"],
+            input[type="password"],
+            textarea{
+                height: 60px;
+                width: 200px;
+            }
+            .btn{
+                text-align: center;
+            }
+        </style>
+        <script>
+            function validateForm(){
+                let id = document.forms["regForm"]["id"].value;
+                let name= document.forms["regForm"]["name"].value;
+                let roll= document.forms["regForm"]["roll"].value;
+                let email= document.forms["regForm"]["email"].value;
+                let username = document.forms["regForm"]["username"].value;
+                let password = document.forms["regForm"]["password"].value;
+
+                if (id== ""|| name ==""|| roll == ""|| email=="" || username== "" || password== "" ){
+                    alert("All fields must be filled")
+                    return false;
+                }
+                if (!email.include("@")){
+                    alert("Enter a valid email")
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </head>
+    <body>
+        <h2>REGISTRATION FORM </h2>
+        <form name = "regForm" onsubmit="return validateForm()">
+            <table>
+                <tr>
+                    <td>ID:</td>
+                    <td><input type="text" name = "id"></td>
+                </tr>
+                <tr>
+                    <td> Name:</td>
+                    <td><input type="text" name = "name" ></td>
+                </tr>
+                <tr>
+                    <td>Course:</td>
+                    <td><input type="text" name = "couse"></td>
+                </tr>
+                <tr>
+                    <td>Branch:</td>
+                    <td><input type = "text" name = "branch"></td>
+                </tr>
+                <tr>
+                    <td>RollNo:</td>
+                    <td><input type="text"name = "roll"></td>
+                </tr>
+                <tr>
+                    <td>Email_Address:</td>
+                    <td><input type="text" name="email"></td>
+                </tr>
+                <tr>
+                    <td>Username:</td>
+                    <td><input type="text" name = "username"></td>
+                </tr>
+                <tr>
+                    <td>About us:</td>
+                    <td><textarea name = "about"></textarea></td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td><input type="text" name="password"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="btn">
+                        <input type="submit" value="Add">
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+    </body>
+</html>
